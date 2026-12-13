@@ -1,0 +1,41 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "motion-audit"
+version = "0.1.0"
+description = "Numeric quality checks for character animation clips: foot slide, foot speed ratio, loop seams, floor penetration, knee and twist flips, range of motion."
+readme = "README.en.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "khrtz" }]
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.22"]
+keywords = ["animation", "motion capture", "bvh", "gltf", "foot sliding", "game development"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Multimedia :: Graphics :: 3D Modeling",
+    "Typing :: Typed",
+]
+
+[project.optional-dependencies]
+figures = ["matplotlib>=3.5"]
+test = ["pytest>=7"]
+
+[project.scripts]
+motion-audit = "motion_audit.cli:main"
+
+[project.urls]
+Repository = "https://github.com/khrtz/motion-audit"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/motion_audit"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
